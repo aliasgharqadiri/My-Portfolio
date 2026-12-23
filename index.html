@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ali Asghar Qadiri | AI Researcher & Fullstack Developer</title>
+  <meta name="description" content="AI Researcher & Engineer • Fullstack Developer — Building intelligent systems from the ground up." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080B12;
+      --surface: #111827;
+      --surface-2: #161e2e;
+      --primary: #6366F1;
+      --accent: #22D3EE;
+      --text: #E2E8F0;
+      --text-muted: #94A3B8;
+      --border: rgba(148, 163, 184, 0.1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    /* Hide scrollbar */
+    html, body {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar { display: none; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    body.fa { font-family: 'Vazirmatn', 'Inter', system-ui, sans-serif; }
+
+    /* LAYOUT */
+    .page {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      min-height: 100vh;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 72px 36px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--border);
+    }
+
+    .sidebar-top h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .sidebar-top h1 .accent {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .sidebar-role {
+      font-size: 0.95rem;
+      color: var(--accent);
+      margin-bottom: 20px;
+      font-weight: 500;
+      min-height: 1.5em;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .sidebar-role .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: var(--accent);
+      margin-left: 1px;
+      vertical-align: text-bottom;
+      animation: blink 0.8s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .sidebar-bio {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 260px;
+      margin-bottom: 36px;
+      line-height: 1.6;
+    }
+
+    .side-nav {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .side-nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .side-nav a::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--text-muted);
+      transition: all 0.25s;
+    }
+
+    .side-nav a:hover,
+    .side-nav a.active { color: var(--text); }
+
+    .side-nav a:hover::before,
+    .side-nav a.active::before {
+      width: 48px;
+      background: var(--accent);
+    }
+
+    .sidebar-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .socials {
+      display: flex;
+      gap: 14px;
+    }
+
+    .socials a {
+      color: var(--text-muted);
+      transition: color 0.2s;
+      display: flex;
+      align-items: center;
+    }
+
+    .socials a:hover { color: var(--accent); }
+
+    .lang-switch {
+      display: flex;
+      gap: 3px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 3px;
+      width: fit-content;
+    }
+
+    .lang-btn {
+      padding: 5px 12px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* CONTENT */
+    .content {
+      padding: 72px 44px 80px;
+    }
+
+    section {
+      margin-bottom: 80px;
+      scroll-margin-top: 32px;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 28px;
+    }
+
+    /* ABOUT */
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      font-size: 0.98rem;
+    }
+
+    .interests {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .interest-chip {
+      padding: 6px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* SKILLS - simple cards, no hover effect */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .skill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .skill-card h3 {
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .skill-card h3 svg {
+      width: 16px;
+      height: 16px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .skill-tag {
+      padding: 3px 9px;
+      background: var(--surface-2);
+      border-radius: 4px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* PROJECTS - 2 columns */
+    .projects-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s;
+    }
+
+    .project-card:hover {
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+
+    .project-card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 8px;
+    }
+
+    .project-card h3 a {
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .project-card h3 a:hover { color: var(--accent); }
+
+    .project-card p {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+      flex-grow: 1;
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .project-tag {
+      font-size: 0.7rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+      background: rgba(34, 211, 238, 0.07);
+      padding: 2px 8px;
+      border-radius: 3px;
+    }
+
+    .project-link {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.2s;
+    }
+
+    .project-link:hover { color: var(--accent); }
+
+    /* CONTACT */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px;
+    }
+
+    .contact-box h2 {
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .contact-box > p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      max-width: 400px;
+      font-size: 0.95rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .contact-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .contact-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .contact-info a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .contact-info a:hover { text-decoration: underline; }
+
+    /* MOBILE HEADER */
+    .mobile-header {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      padding: 14px 18px;
+      background: rgba(8, 11, 18, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mobile-header .logo {
+      font-weight: 600;
+      font-size: 1.02rem;
+    }
+    .mobile-header .logo span { color: var(--accent); }
+
+    .mobile-nav-btn {
+      background: none;
+      border: none;
+      color: var(--text);
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+    }
+
+    /* MOBILE SIDEBAR OVERLAY */
+    .mobile-sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 250;
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .mobile-sidebar-overlay.open {
+      display: block;
+      opacity: 1;
+    }
+
+    .mobile-sidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 280px;
+      max-width: 80vw;
+      height: 100vh;
+      background: var(--bg);
+      border-left: 1px solid var(--border);
+      z-index: 300;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body.fa .mobile-sidebar {
+      right: auto;
+      left: 0;
+      border-left: none;
+      border-right: 1px solid var(--border);
+      transform: translateX(-100%);
+    }
+
+    .mobile-sidebar.open {
+      transform: translateX(0);
+    }
+
+    body.fa .mobile-sidebar.open {
+      transform: translateX(0);
+    }
+
+    .mobile-sidebar-close {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      align-self: flex-end;
+      margin-bottom: 24px;
+      padding: 4px;
+    }
+
+    .mobile-sidebar-close:hover { color: var(--text); }
+
+    .mobile-side-nav {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+
+    .mobile-side-nav a {
+      display: block;
+      padding: 10px 0;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.2s;
+    }
+
+    .mobile-side-nav a:hover { color: var(--accent); }
+
+    .mobile-sidebar .socials {
+      margin-top: auto;
+    }
+
+    /* Language content toggle */
+    [data-lang] { display: none !important; }
+    body.en [data-lang="en"] { display: block !important; }
+    body.fa [data-lang="fa"] { display: block !important; }
+    body.en span[data-lang="en"] { display: inline !important; }
+    body.fa span[data-lang="fa"] { display: inline !important; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .page { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .content { padding: 80px 20px 60px; }
+      .mobile-header { display: flex; }
+      section { margin-bottom: 60px; }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .projects-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="en">
+
+  <!-- MOBILE HEADER -->
+  <div class="mobile-header">
+    <div class="logo">Ali<span>.</span>Qadiri</div>
+    <div style="display:flex;gap:12px;align-items:center">
+      <div class="lang-switch">
+        <button class="lang-btn active" data-set="en">EN</button>
+        <button class="lang-btn" data-set="fa">فا</button>
+      </div>
+      <button class="mobile-nav-btn" id="mobileToggle" aria-label="Menu">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- MOBILE SIDEBAR -->
+  <div class="mobile-sidebar-overlay" id="mobileOverlay"></div>
+  <div class="mobile-sidebar" id="mobileSidebar">
+    <button class="mobile-sidebar-close" id="mobileClose" aria-label="Close">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></svg>
+    </button>
+    <ul class="mobile-side-nav">
+      <li><a href="#about"><span data-lang="en">About</span><span data-lang="fa">درباره من</span></a></li>
+      <li><a href="#skills"><span data-lang="en">Skills</span><span data-lang="fa">مهارت‌ها</span></a></li>
+      <li><a href="#projects"><span data-lang="en">Projects</span><span data-lang="fa">پروژه‌ها</span></a></li>
+      <li><a href="#contact"><span data-lang="en">Contact</span><span data-lang="fa">تماس</span></a></li>
+    </ul>
+    <div class="socials">
+      <a href="https://github.com/aliasgharqadiri" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.26.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.73.083-.73 1.205.085 1.84 1.237 1.84 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.76-1.605-2.665-.303-5.467-1.334-5.467-5.93 0-1.31.468-2.38 1.236-3.22-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.29-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.807 5.624-5.48 5.92.43.37.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .32.216.694.825.576C20.565 21.796 24 17.297 24 12c0-6.63-5.37-12-12-12z"/></svg>
+      </a>
+      <a href="https://huggingface.co/DENLIAI" target="_blank" rel="noopener" aria-label="Hugging Face">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+      </a>
+      <a href="https://t.me/Aliasq79" target="_blank" rel="noopener" aria-label="Telegram">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.12l-6.87 4.326-2.96-.924c-.64-.203-.658-.64.136-.954l11.57-4.458c.538-.196 1.006.128.834.941z"/></svg>
+      </a>
+      <a href="https://instagram.com/denlan289" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="page">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <h1>Ali Asghar <span class="accent">Qadiri</span></h1>
+        <div class="sidebar-role">
+          <span id="typewriter"></span><span class="cursor"></span>
+        </div>
+        <p class="sidebar-bio">
+          <span data-lang="en">Building intelligent systems from the ground up — neural architectures, language models, and efficient AI.</span>
+          <span data-lang="fa">ساخت سیستم‌های هوشمند از پایه — معماری شبکه‌های عصبی، مدل‌های زبانی و هوش مصنوعی کارآمد.</span>
+        </p>
+        <ul class="side-nav">
+          <li><a href="#about" class="nav-link active" data-section="about">
+            <span data-lang="en">About</span><span data-lang="fa">درباره من</span>
+          </a></li>
+          <li><a href="#skills" class="nav-link" data-section="skills">
+            <span data-lang="en">Skills</span><span data-lang="fa">مهارت‌ها</span>
+          </a></li>
+          <li><a href="#projects" class="nav-link" data-section="projects">
+            <span data-lang="en">Projects</span><span data-lang="fa">پروژه‌ها</span>
+          </a></li>
+          <li><a href="#contact" class="nav-link" data-section="contact">
+            <span data-lang="en">Contact</span><span data-lang="fa">تماس</span>
+          </a></li>
+        </ul>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="socials">
+          <a href="https://github.com/aliasgharqadiri" target="_blank" rel="noopener" aria-label="GitHub">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.26.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.73.083-.73 1.205.085 1.84 1.237 1.84 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.76-1.605-2.665-.303-5.467-1.334-5.467-5.93 0-1.31.468-2.38 1.236-3.22-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.29-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.807 5.624-5.48 5.92.43.37.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .32.216.694.825.576C20.565 21.796 24 17.297 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+          <a href="https://huggingface.co/DENLIAI" target="_blank" rel="noopener" aria-label="Hugging Face">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+          </a>
+          <a href="https://t.me/Aliasq79" target="_blank" rel="noopener" aria-label="Telegram">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.12l-6.87 4.326-2.96-.924c-.64-.203-.658-.64.136-.954l11.57-4.458c.538-.196 1.006.128.834.941z"/></svg>
+          </a>
+          <a href="https://instagram.com/denlan289" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+        </div>
+        <div class="lang-switch">
+          <button class="lang-btn active" data-set="en">EN</button>
+          <button class="lang-btn" data-set="fa">فا</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CONTENT -->
+    <main class="content">
+      <section id="about">
+        <div class="section-label">
+          <span data-lang="en">About</span><span data-lang="fa">درباره من</span>
+        </div>
+        <h2 class="section-title">
+          <span data-lang="en">Building the foundations of AI</span>
+          <span data-lang="fa">ساخت پایه‌های هوش مصنوعی</span>
+        </h2>
+        <div class="about-text">
+          <p data-lang="en">I'm an AI Researcher and Engineer passionate about exploring the foundations of artificial intelligence.</p>
+          <p data-lang="fa">من یک محقق و مهندس هوش مصنوعی هستم که به کاوش در پایه‌های هوش مصنوعی علاقه دارم.</p>
+          <p data-lang="en">My work focuses on designing and developing machine learning models from the ground up, experimenting with neural network architectures, and exploring efficient approaches to deep learning.</p>
+          <p data-lang="fa">کار من روی طراحی و توسعه مدل‌های یادگیری ماشین از پایه، آزمایش معماری‌های شبکه عصبی و بررسی روش‌های کارآمد یادگیری عمیق متمرکز است.</p>
+          <p data-lang="en">I believe innovation comes from understanding how things work, questioning existing limitations, and building new solutions through research and experimentation.</p>
+          <p data-lang="fa">باور دارم نوآوری از درک نحوه کار چیزها، به چالش کشیدن محدودیت‌های موجود و ساخت راه‌حل‌های جدید از طریق تحقیق و آزمایش به وجود می‌آید.</p>
+        </div>
+        <div class="interests">
+          <span class="interest-chip" data-lang="en">Artificial Intelligence</span>
+          <span class="interest-chip" data-lang="fa">هوش مصنوعی</span>
+          <span class="interest-chip" data-lang="en">Deep Learning</span>
+          <span class="interest-chip" data-lang="fa">یادگیری عمیق</span>
+          <span class="interest-chip" data-lang="en">Language Models</span>
+          <span class="interest-chip" data-lang="fa">مدل‌های زبانی</span>
+          <span class="interest-chip" data-lang="en">Architecture Design</span>
+          <span class="interest-chip" data-lang="fa">طراحی معماری</span>
+          <span class="interest-chip" data-lang="en">Efficient AI</span>
+          <span class="interest-chip" data-lang="fa">هوش مصنوعی کارآمد</span>
+        </div>
+      </section>
+
+      <section id="skills">
+        <div class="section-label">
+          <span data-lang="en">Expertise</span><span data-lang="fa">تخصص</span>
+        </div>
+        <h2 class="section-title">
+          <span data-lang="en">Technical Skills</span>
+          <span data-lang="fa">مهارت‌های فنی</span>
+        </h2>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>
+              <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 2a4 4 0 014 4v1h1a3 3 0 013 3v8a3 3 0 01-3 3H7a3 3 0 01-3-3v-8a3 3 0 013-3h1V6a4 4 0 014-4z"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg>
+              <span data-lang="en">Artificial Intelligence</span><span data-lang="fa">هوش مصنوعی</span>
+            </h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Machine Learning</span>
+              <span class="skill-tag">Deep Learning</span>
+              <span class="skill-tag">Neural Networks</span>
+              <span class="skill-tag">Transformers</span>
+              <span class="skill-tag">LLMs</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>
+              <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2v-4M9 21H5a2 2 0 01-2-2v-4"/></svg>
+              <span data-lang="en">AI Research</span><span data-lang="fa">تحقیق AI</span>
+            </h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Architecture Design</span>
+              <span class="skill-tag">Model Evaluation</span>
+              <span class="skill-tag">Tokenization</span>
+              <span class="skill-tag">Efficient Design</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>
+              <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+              <span data-lang="en">Programming</span><span data-lang="fa">برنامه‌نویسی</span>
+            </h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Python</span>
+              <span class="skill-tag">JavaScript</span>
+              <span class="skill-tag">SQL</span>
+              <span class="skill-tag">HTML & CSS</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>
+              <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h8"/></svg>
+              <span data-lang="en">Backend</span><span data-lang="fa">بک‌اند</span>
+            </h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Django</span>
+              <span class="skill-tag">DRF</span>
+              <span class="skill-tag">REST API</span>
+              <span class="skill-tag">PostgreSQL</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>
+              <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+              <span data-lang="en">Tools</span><span data-lang="fa">ابزارها</span>
+            </h3>
+            <div class="skill-tags">
+              <span class="skill-tag">Git & GitHub</span>
+              <span class="skill-tag">Linux</span>
+              <span class="skill-tag">Google Colab</span>
+              <span class="skill-tag">PyTorch</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="section-label">
+          <span data-lang="en">Work</span><span data-lang="fa">کارها</span>
+        </div>
+        <h2 class="section-title">
+          <span data-lang="en">Selected Projects</span>
+          <span data-lang="fa">پروژه‌های منتخب</span>
+        </h2>
+        <div class="projects-list">
+          <div class="project-card">
+            <h3><a href="https://github.com/aliasgharqadiri/Vex" target="_blank" rel="noopener">Vex</a></h3>
+            <p data-lang="en">A compact, cloud-based AI with analytical capabilities and "think-before-responding" logic.</p>
+            <p data-lang="fa">هوش مصنوعی فشرده و ابری با قابلیت‌های تحلیلی و منطق فکر قبل از پاسخ.</p>
+            <div class="project-footer">
+              <div class="project-tags"><span class="project-tag">AI</span><span class="project-tag">Cloud</span></div>
+              <a href="https://github.com/aliasgharqadiri/Vex" target="_blank" rel="noopener" class="project-link">GitHub →</a>
+            </div>
+          </div>
+          <div class="project-card">
+            <h3><a href="https://github.com/aliasgharqadiri/AuraCut-A1-real" target="_blank" rel="noopener">AuraCut A1</a></h3>
+            <p data-lang="en">AI-powered background removal with 98% accuracy. Fast and lightweight.</p>
+            <p data-lang="fa">حذف پس‌زمینه با هوش مصنوعی و دقت ۹۸٪. سریع و سبک.</p>
+            <div class="project-footer">
+              <div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">AI</span></div>
+              <a href="https://github.com/aliasgharqadiri/AuraCut-A1-real" target="_blank" rel="noopener" class="project-link">GitHub →</a>
+            </div>
+          </div>
+          <div class="project-card">
+            <h3><a href="https://github.com/aliasgharqadiri/GitLouk" target="_blank" rel="noopener">GitLouk</a></h3>
+            <p data-lang="en">Upload projects to GitHub at extraordinary speeds — no extra hassle.</p>
+            <p data-lang="fa">آپلود پروژه به گیت‌هاب با سرعت فوق‌العاده — بدون دردسر.</p>
+            <div class="project-footer">
+              <div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">Git</span></div>
+              <a href="https://github.com/aliasgharqadiri/GitLouk" target="_blank" rel="noopener" class="project-link">GitHub →</a>
+            </div>
+          </div>
+          <div class="project-card">
+            <h3><a href="https://github.com/aliasgharqadiri/LabChem" target="_blank" rel="noopener">LabChem</a></h3>
+            <p data-lang="en">True 3D laboratory for molecular exploration and material analysis.</p>
+            <p data-lang="fa">آزمایشگاه سه‌بعدی واقعی برای کاوش مولکولی و تحلیل مواد.</p>
+            <div class="project-footer">
+              <div class="project-tags"><span class="project-tag">HTML</span><span class="project-tag">3D</span></div>
+              <a href="https://github.com/aliasgharqadiri/LabChem" target="_blank" rel="noopener" class="project-link">GitHub →</a>
+            </div>
+          </div>
+          <div class="project-card">
+            <h3><a href="https://github.com/aliasgharqadiri/JumboAzmon" target="_blank" rel="noopener">JumboAzmon</a></h3>
+            <p data-lang="en">Professional interactive test-creation tool for objective and subjective exams.</p>
+            <p data-lang="fa">ابزار حرفه‌ای ساخت آزمون برای سوالات چندگزینه‌ای و تشریحی.</p>
+            <div class="project-footer">
+              <div class="project-tags"><span class="project-tag">Python</span></div>
+              <a href="https://github.com/aliasgharqadiri/JumboAzmon" target="_blank" rel="noopener" class="project-link">GitHub →</a>
+            </div>
+          </div>
+          <div class="project-card">
+            <h3><a href="https://github.com/aliasgharqadiri/shahan" target="_blank" rel="noopener">Shahan</a></h3>
+            <p data-lang="en">Language learning class platform designed for interactive education.</p>
+            <p data-lang="fa">پلتفرم کلاس آموزش زبان برای یادگیری تعاملی.</p>
+            <div class="project-footer">
+              <div class="project-tags"><span class="project-tag">HTML</span></div>
+              <a href="https://github.com/aliasgharqadiri/shahan" target="_blank" rel="noopener" class="project-link">GitHub →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="contact-box">
+          <h2>
+            <span data-lang="en">Let's connect</span>
+            <span data-lang="fa">بیایید در ارتباط باشیم</span>
+          </h2>
+          <p data-lang="en">Interested in collaboration, research, or just want to say hi?</p>
+          <p data-lang="fa">علاقه‌مند به همکاری، تحقیق یا فقط می‌خوای سلام کنی؟</p>
+          <div class="contact-links">
+            <a href="https://github.com/aliasgharqadiri" target="_blank" rel="noopener" class="contact-btn">
+              <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.26.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.73.083-.73 1.205.085 1.84 1.237 1.84 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.76-1.605-2.665-.303-5.467-1.334-5.467-5.93 0-1.31.468-2.38 1.236-3.22-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.29-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.91 1.235 3.22 0 4.61-2.807 5.624-5.48 5.92.43.37.823 1.102.823 2.222 0 1.606-.015 2.896-.015 3.286 0 .32.216.694.825.576C20.565 21.796 24 17.297 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              GitHub
+            </a>
+            <a href="https://huggingface.co/DENLIAI" target="_blank" rel="noopener" class="contact-btn">
+              <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+              Hugging Face
+            </a>
+            <a href="https://t.me/Aliasq79" target="_blank" rel="noopener" class="contact-btn">
+              <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.12l-6.87 4.326-2.96-.924c-.64-.203-.658-.64.136-.954l11.57-4.458c.538-.196 1.006.128.834.941z"/></svg>
+              Telegram
+            </a>
+            <a href="https://instagram.com/denlan289" target="_blank" rel="noopener" class="contact-btn">
+              <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+              Instagram
+            </a>
+          </div>
+          <div class="contact-info">
+            <span>📧 <a href="mailto:aliasq298@gmail.com">aliasq298@gmail.com</a></span>
+            <span>📱 <a href="tel:+989394771571">0939 477 1571</a></span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // ========== TYPEWRITER ==========
+    const rolesEN = ['AI Researcher & Engineer', 'Fullstack Developer'];
+    const rolesFA = ['محقق و مهندس هوش مصنوعی', 'توسعه‌دهنده فول‌استک'];
+    let roleIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    let currentLang = 'en';
+    const tw = document.getElementById('typewriter');
+
+    function getRoles() {
+      return currentLang === 'fa' ? rolesFA : rolesEN;
+    }
+
+    function typeWriter() {
+      const roles = getRoles();
+      const current = roles[roleIndex];
+      if (isDeleting) {
+        tw.textContent = current.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        tw.textContent = current.substring(0, charIndex + 1);
+        charIndex++;
+      }
+
+      let speed = isDeleting ? 40 : 70;
+
+      if (!isDeleting && charIndex === current.length) {
+        speed = 2000;
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+        speed = 400;
+      }
+      setTimeout(typeWriter, speed);
+    }
+    typeWriter();
+
+    // ========== LANGUAGE ==========
+    const langBtns = document.querySelectorAll('.lang-btn');
+    function setLang(lang) {
+      currentLang = lang;
+      document.body.className = lang;
+      document.documentElement.lang = lang === 'fa' ? 'fa' : 'en';
+      document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+      langBtns.forEach(btn => btn.classList.toggle('active', btn.dataset.set === lang));
+      localStorage.setItem('lang', lang);
+      // reset typewriter
+      roleIndex = 0;
+      charIndex = 0;
+      isDeleting = false;
+      tw.textContent = '';
+    }
+    langBtns.forEach(btn => btn.addEventListener('click', () => setLang(btn.dataset.set)));
+    const saved = localStorage.getItem('lang');
+    if (saved) setLang(saved);
+
+    // ========== MOBILE SIDEBAR ==========
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileSidebar = document.getElementById('mobileSidebar');
+    const mobileOverlay = document.getElementById('mobileOverlay');
+    const mobileClose = document.getElementById('mobileClose');
+
+    function openSidebar() {
+      mobileSidebar.classList.add('open');
+      mobileOverlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeSidebar() {
+      mobileSidebar.classList.remove('open');
+      mobileOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    mobileToggle.addEventListener('click', openSidebar);
+    mobileClose.addEventListener('click', closeSidebar);
+    mobileOverlay.addEventListener('click', closeSidebar);
+    mobileSidebar.querySelectorAll('a').forEach(a => a.addEventListener('click', closeSidebar));
+
+    // ========== SCROLLSPY ==========
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const observerNav = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => link.classList.toggle('active', link.dataset.section === entry.target.id));
+        }
+      });
+    }, { threshold: 0.25, rootMargin: '-15% 0px -40% 0px' });
+    sections.forEach(s => observerNav.observe(s));
+  </script>
+</body>
+</html>
